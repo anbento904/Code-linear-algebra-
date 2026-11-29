@@ -1,4 +1,4 @@
-# Phần code Figure 3 phần C1
+# COde for figure 3 part C1
 import numpy as np
 A = np.array([
     [0,1,0,1,0,0,0,1,1,0],  # M1
@@ -17,7 +17,7 @@ print("Trace (loops):", np.trace(A))
 print("Degrees:", A.sum(axis=1))
 print("Edges:", A.sum() // 2)
 
-# Phần code Figure 4 phần C1
+# Code for figure 4 part C1
 import numpy as np
 A = np.array([
     [0,1,0,1,0,0,0,1,1,0],  # M1
