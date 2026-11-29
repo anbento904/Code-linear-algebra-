@@ -7,7 +7,7 @@ A = np.array([
     [0,0,0,0,0,1,0,1,1,1],
     [0,0,0,0,1,0,0,1,0,1],
     [0,0,1,1,0,0,0,1,0,1],
-    [1,0,1,1,0,0,1,0,1,0],
+    [1,0,1,0,1,1,1,0,1,0],
     [1,0,0,0,1,0,0,1,0,0],
     [0,0,0,1,1,1,1,0,0,0]
 ])
@@ -34,6 +34,6 @@ print("A squared:\n", A2)
 print("I + A + A squared:\n", B)
 print("*Row sums:", row_sum)
 print("*Degree Centrality:", degree)
-print("Eigenvalues:", eigenvalues)
+print("Eigenvalues:", np.round(eigenvalues.real, 8).tolist())
 print("Spectral radius:", rho)
 print("*Eigenvector x:", np.round(x.real, 3))
