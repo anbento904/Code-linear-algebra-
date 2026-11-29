@@ -1,41 +1,39 @@
-# COde for figure 3 part C1
 import numpy as np
 A = np.array([
-    [0,1,0,1,0,0,0,1,1,0],  # M1
-    [1,0,0,1,0,0,0,0,0,0],  # M2
-    [0,0,0,1,0,0,1,1,0,0],  # M3
-    [1,1,1,0,0,0,1,0,0,1],  # M4
-    [0,0,0,0,0,1,0,1,1,1],  # M5
-    [0,0,0,0,1,0,0,1,0,1],  # M6
-    [0,0,1,1,0,0,0,1,0,1],  # M7
-    [1,0,1,0,1,1,1,0,1,0],  # M8
-    [1,0,0,0,1,0,0,1,0,0],  # X
-    [0,0,0,1,1,1,1,0,0,0],  # Y
+    [0,1,0,1,0,0,0,1,1,0],
+    [1,0,0,1,0,0,0,0,0,0],
+    [0,0,0,1,0,0,1,1,0,0],
+    [1,1,1,0,0,0,1,0,0,1],
+    [0,0,0,0,0,1,0,1,1,1],
+    [0,0,0,0,1,0,0,1,0,1],
+    [0,0,1,1,0,0,0,1,0,1],
+    [1,0,1,0,1,1,1,0,1,0],
+    [1,0,0,0,1,0,0,1,0,0],
+    [0,0,0,1,1,1,1,0,0,0]
 ])
-print("Symmetric:", (A == A.T).all())
-print("Trace (loops):", np.trace(A))
-print("Degrees:", A.sum(axis=1))
-print("Edges:", A.sum() // 2)
-
-# Code for figure 4 part C1
-import numpy as np
-A = np.array([
-    [0,1,0,1,0,0,0,1,1,0],  # M1
-    [1,0,0,1,0,0,0,0,0,0],  # M2
-    [0,0,0,1,0,0,1,1,0,0],  # M3
-    [1,1,1,0,0,0,1,0,0,1],  # M4
-    [0,0,0,0,0,1,0,1,1,1],  # M5
-    [0,0,0,0,1,0,0,1,0,1],  # M6
-    [0,0,1,1,0,0,0,1,0,1],  # M7
-    [1,0,1,0,1,1,1,0,1,0],  # M8
-    [1,0,0,0,1,0,0,1,0,0],  # X
-    [0,0,0,1,1,1,1,0,0,0],  # Y
-])
-I  = np.eye(10, dtype=int)
+I = np.eye(10)
+# Matrix calculations
 A2 = A @ A
-T  = I + A + A2
-print("A^2 =\n", A2)
-print("I + A + A^2 =\n", T)
-print("Row sums of A^2      :", A2.sum(axis=1))
-print("Row sums of I+A+A^2  :", T.sum(axis=1))
-print("Most connected:", names[T.sum(axis=1).argmax()])
+B = I + A + A2
+# Centrality scores
+degree = A.sum(axis=1)
+row_sum = B.sum(axis=1)
+# Degree Centrality
+degree = A.sum(axis=1)
+# Calculate eigenvalues
+eigenvalues = np.linalg.eigvals(A)
+# Find spectral radius
+rho = np.max(np.abs(eigenvalues))
+# Calculate eigenvectors and find x
+eigenvectors = np.linalg.eig(A)[1]
+x = eigenvectors[:, np.argmax(np.abs(eigenvalues))]
+# Normalize the eigenvector
+if x.sum() < 0:
+    x = -x
+print("A squared:\n", A2)
+print("I + A + A squared:\n", B)
+print("*Row sums:", row_sum)
+print("*Degree Centrality:", degree)
+print("Eigenvalues:", np.round(eigenvalues.real, 8).tolist())
+print("Spectral radius:", rho)
+print("*Eigenvector x:", np.round(x.real, 3))
