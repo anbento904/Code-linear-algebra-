@@ -1,5 +1,7 @@
 # Code for Figure 3 part C1
 import numpy as np
+names = ["M1", "M2", "M3", "M4", "M5",
+         "M6", "M7", "M8", "X", "Y"]
 A = np.array([
     [0,1,0,1,0,0,0,1,1,0],  # M1
     [1,0,0,1,0,0,0,0,0,0],  # M2
