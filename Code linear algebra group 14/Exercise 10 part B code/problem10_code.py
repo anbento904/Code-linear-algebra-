@@ -66,8 +66,6 @@ eigenvalues, eigenvectors = np.linalg.eigh(L)
 fiedler_value = eigenvalues[1]
 fiedler_vector = eigenvectors[:, 1].copy()
 
-if fiedler_vector[0] > 0:
-    fiedler_vector = -fiedler_vector
 print('\nEigenvalues:\n', eigenvalues)
 print('Fiedler eigenvalue:', fiedler_value)
 print('Fiedler vector:\n', fiedler_vector)
